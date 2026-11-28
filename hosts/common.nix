@@ -55,4 +55,19 @@
   # Git module enabling
   programs.git.enable = true;
 
+  # Flatpak enable
+  services.flatpak.enable = true;
+  
+  # Nix develop
+  programs.direnv = {
+  enable = true;
+  nix-direnv.enable = true;
+  enableFishIntegration = true;
+};
+  # ssh
+  services.openssh = {
+  enable = true;
+  openFirewall = true;
+};
 }
+

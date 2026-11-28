@@ -25,10 +25,12 @@ let
     ffmpeg
     uv
     python3
-    flatpak
     rustc
     cargo
     gcc
+    clang-tools
+    planify
+    rsync
   ];
 
   perHost = {
@@ -37,7 +39,13 @@ let
       feishin
       obs-studio
       upscayl
+      protonup-qt
+      gpu-screen-recorder-ui
+      transmission_4-gtk
+      eden
     ];
+
+
 
     laptop = with pkgs; [ 
     ];

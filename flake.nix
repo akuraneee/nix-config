@@ -10,9 +10,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+     mixtapes = {
+      url = "github:m-obeid/Mixtapes";
+      inputs.nixpkgs.follows = "nixpkgs";
+     };
   };
 
-  outputs = { self, nixpkgs, home-manager, helium,   ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, helium, mixtapes,  ... }@inputs:
     let
       mkHost = host: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

@@ -15,6 +15,8 @@
 
   programs.steam.enable = true;
   programs.nix-ld.enable = true;
+  programs.gpu-screen-recorder.enable = true;
+  programs.gpu-screen-recorder.ui.enable = true;
 
   hardware.nvidia = {
     open = false;
@@ -24,4 +26,10 @@
     powerManagement.enable = false;
     powerManagement.finegrained = false;
   };
+  services.printing = {
+  enable = true;
+  drivers = with pkgs; [
+    epson-202101w
+  ];
+};
 }

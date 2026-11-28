@@ -15,14 +15,16 @@ if [[ -z "$dump" ]]; then
 fi
 
 # File chooser history contains local paths and can produce duplicate Nix keys.
-# dconf2nix 0.1.1 cannot parse the dictionaries in the Shell app grid layout.
+# dconf2nix 0.1.1 cannot parse the nested variants in the Shell app grid layout
+# or global shortcuts registered by applications.
 nix_module=$(printf '%s\n' "$dump" |
   awk '
     /^\[/ {
       file_chooser = ($0 ~ /^\[portal\/filechooser([\/]|\])/)
+      global_shortcuts = ($0 ~ /^\[settings-daemon\/global-shortcuts([\/]|\])/)
       shell = ($0 == "[shell]")
     }
-    file_chooser || (shell && /^app-picker-layout=/) { next }
+    file_chooser || global_shortcuts || (shell && /^app-picker-layout=/) { next }
     { print }
   ' |
   dconf2nix --root org/gnome/)
