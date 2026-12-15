@@ -4,21 +4,21 @@ let
   common = with pkgs; [
     neovim
     wget
+    btop
     gearlever
-    appimage-run
     ghostty
     mullvad-vpn
     curl
     telegram-desktop
     fastfetch
+    bubblewrap
     codex
     opencode
-    opencode-desktop
-    bubblewrap
     dconf2nix
     inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
     prismlauncher
-    obsidian
+    # Work around the Obsidian startup regression in NixOS/nixpkgs#594743.
+    (obsidian.override { electron = electron_43; })
     zed-editor
     zip
     unzip
@@ -28,13 +28,15 @@ let
     ffmpeg
     uv
     python3
-    rustc
-    cargo
     gcc
+    rustup
     clang-tools
     planify
     rsync
     localsend
+    nodejs
+    cinny-desktop
+    inputs.horizon.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   pc = with pkgs; [
@@ -43,13 +45,11 @@ let
       obs-studio
       upscayl
       protonup-qt
-      gpu-screen-recorder-ui
       transmission_4-gtk
       eden
       android-tools
       osu-lazer-bin
       krita
-      intiface-central
   ];
 in
 common ++ pc

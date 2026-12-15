@@ -8,7 +8,6 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   hardware.i2c.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
