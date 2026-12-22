@@ -25,8 +25,11 @@
         modules = [
           ./hosts/common.nix
           hostModule
-          ({ pkgs, ... }: {
-            environment.systemPackages = import ./packages.nix { inherit pkgs inputs; };
+          ({ config, pkgs, ... }: {
+            environment.systemPackages = import ./packages.nix {
+              inherit pkgs inputs;
+              inherit (config.networking) hostName;
+            };
           })
           home-manager.nixosModules.home-manager
           {

@@ -1,13 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
-
-  environment.systemPackages = with pkgs; [
-    appimage-run
-    obsidian
-    opencode-desktop
-  ];
 
   systemd.user.services = {
     xdg-desktop-portal.wantedBy = [ "graphical-session.target" ];
@@ -16,6 +10,7 @@
   };
 
   networking.hostName = "laptop";
+  services.displayManager.defaultSession = "gnome";
   system.stateVersion = "26.05";
 
   boot.supportedFilesystems = [ "btrfs" ];

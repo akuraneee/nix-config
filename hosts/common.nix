@@ -16,6 +16,27 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  programs.niri.enable = true;
+  services.blueman.enable = true;
+  services.power-profiles-daemon.enable = true;
+  security.pam.services.hyprlock-password = { };
+
+  fonts.packages = with pkgs; [
+    adwaita-fonts
+    nerd-fonts.jetbrains-mono
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+  ];
+
+  systemd.user.services.niri-polkit-agent = {
+    description = "Polkit authentication agent for Niri";
+    wantedBy = [ "niri.service" ];
+    after = [ "niri.service" ];
+    partOf = [ "niri.service" ];
+    serviceConfig.ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+  };
+
   # PipeWire audio with PulseAudio compatibility and support for 32-bit ALSA apps.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
