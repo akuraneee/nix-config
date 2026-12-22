@@ -11,22 +11,20 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
     horizon = {
       url = "github:Aalummi/Horizon-NixOS-Launcher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-
-  outputs = { self, nixpkgs, home-manager, helium, horizon,  ... }@inputs:
+  outputs = { nixpkgs, home-manager, ... }@inputs:
     let
-      pc = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+      mkHost = hostModule: nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/common.nix
-          ./hosts/pc/configuration.nix
+          hostModule
           ({ pkgs, ... }: {
             environment.systemPackages = import ./packages.nix { inherit pkgs inputs; };
           })
@@ -41,7 +39,8 @@
     in
     {
       nixosConfigurations = {
-        nixos = pc;
+        nixos = mkHost ./hosts/pc/configuration.nix;
+        laptop = mkHost ./hosts/laptop/configuration.nix;
       };
     };
 }

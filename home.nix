@@ -1,7 +1,5 @@
 {
   imports = [
-    ./home/fish
-    ./home/ghostty
     ./home/gnome
     ./home/helium
     ./home/mullvad

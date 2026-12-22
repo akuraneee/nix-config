@@ -33,7 +33,7 @@ with lib.hm.gvariant;
     };
 
     "org/gnome/desktop/app-folders/folders/de1a2eb7-795f-4f76-a061-50fd16e4d439" = {
-      apps = [ "vim.desktop" "nvim.desktop" "it.mijorus.gearlever.desktop" "cups.desktop" "org.gnome.Yelp.desktop" "org.gnome.Showtime.desktop" "firefox.desktop" "org.gnome.Snapshot.desktop" "org.gnome.Characters.desktop" "org.gnome.Console.desktop" "org.gnome.Tour.desktop" "org.gnome.Contacts.desktop" "org.gnome.Calculator.desktop" "org.gnome.Weather.desktop" "org.gnome.clocks.desktop" "org.gnome.Maps.desktop" "org.gnome.Extensions.desktop" "org.gnome.SimpleScan.desktop" "org.gnome.Settings.desktop" "org.gnome.seahorse.Application.desktop" "org.gnome.font-viewer.desktop" "org.gnome.Loupe.desktop" "org.gnome.Decibels.desktop" "org.gnome.Connections.desktop" "org.gnome.Papers.desktop" "org.gnome.Epiphany.desktop" "org.gnome.Calendar.desktop" "org.gnome.Music.desktop" "org.gnome.TextEditor.desktop" "nvidia-settings.desktop" "org.gnome.Software.desktop" "net.davidotek.pupgui2.desktop" "upscayl.desktop" "horizon-launcher.desktop" "nixos-manual.desktop" "com.mattjakeman.ExtensionManager.desktop" "LocalSend.desktop" "gpu-screen-recorder.desktop" "Aimtastic.desktop" "Dragon's Dogma 2.desktop" "Overwatch.desktop" ];
+      apps = [ "vim.desktop" "nvim.desktop" "it.mijorus.gearlever.desktop" "cups.desktop" "org.gnome.Yelp.desktop" "org.gnome.Showtime.desktop" "firefox.desktop" "org.gnome.Snapshot.desktop" "org.gnome.Characters.desktop" "org.gnome.Console.desktop" "org.gnome.Tour.desktop" "org.gnome.Contacts.desktop" "org.gnome.Calculator.desktop" "org.gnome.Weather.desktop" "org.gnome.clocks.desktop" "org.gnome.Maps.desktop" "org.gnome.Extensions.desktop" "org.gnome.SimpleScan.desktop" "org.gnome.Settings.desktop" "org.gnome.seahorse.Application.desktop" "org.gnome.font-viewer.desktop" "org.gnome.Loupe.desktop" "org.gnome.Decibels.desktop" "org.gnome.Connections.desktop" "org.gnome.Papers.desktop" "org.gnome.Epiphany.desktop" "org.gnome.Calendar.desktop" "org.gnome.Music.desktop" "org.gnome.TextEditor.desktop" "nvidia-settings.desktop" "org.gnome.Software.desktop" "net.davidotek.pupgui2.desktop" "upscayl.desktop" "horizon-launcher.desktop" "nixos-manual.desktop" "com.mattjakeman.ExtensionManager.desktop" "LocalSend.desktop" "gpu-screen-recorder.desktop" "Aimtastic.desktop" "Dragon's Dogma 2.desktop" "Overwatch.desktop" "btop.desktop" "horizon.desktop" "Grand Theft Auto IV.desktop" ];
       name = "trash";
       translate = false;
     };
@@ -98,13 +98,7 @@ with lib.hm.gvariant;
     };
 
     "org/gnome/settings-daemon/plugins/media-keys" = {
-      custom-keybindings = [
-        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
-        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
-        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
-        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/"
-        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/"
-      ];
+      custom-keybindings = [ "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/" "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/" "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/" "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/" "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/" ];
       mic-mute = [ "Pause" ];
       play = [ "AudioPlay" ];
       screensaver = [ "<Shift><Super>l" ];

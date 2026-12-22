@@ -1,6 +1,6 @@
 {
   programs.starship = {
     enable = true;
-    enableFishIntegration = true;
+    enableFishIntegration = false;
   };
 }

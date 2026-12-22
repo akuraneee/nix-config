@@ -16,13 +16,6 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-  # GNOME provides these portal units. Start them with the graphical session.
-  systemd.user.services = {
-    xdg-desktop-portal.wantedBy = [ "graphical-session.target" ];
-    xdg-desktop-portal-gnome.wantedBy = [ "graphical-session.target" ];
-    xdg-desktop-portal-gtk.wantedBy = [ "graphical-session.target" ];
-  };
-
   # PipeWire audio with PulseAudio compatibility and support for 32-bit ALSA apps.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -35,8 +28,6 @@
 
   # Printing with CUPS
   services.printing.enable = true;
-
-  # Steam runtime integration
 
   # Local user and shell
   programs.fish.enable = true;
@@ -69,18 +60,11 @@
     enable = true;
     openFirewall = true;
   };
-  networking.firewall.interfaces.enp4s0.allowedTCPPorts = [ 54817 ];
   programs.appimage = {
     enable = true;
     binfmt = true;
-
-    package = pkgs.appimage-run.override {
-      extraPkgs = pkgs: with pkgs; [
-        webkitgtk_4_1
-        gtk3
-        libsoup_3
-      ];
-    };
   };
-}
 
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+}

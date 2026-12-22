@@ -92,9 +92,10 @@ while IFS= read -r -d '' file; do
 done < "$work/tracked"
 cp -- "$candidate" "$work/flake/$settings"
 
-printf 'Evaluating the NixOS configuration with the new GNOME settings...\n'
+printf 'Evaluating both NixOS configurations with the new GNOME settings...\n'
 nix eval --no-update-lock-file --raw \
-  "path:$repo/$work/flake#nixosConfigurations.nixos.config.system.build.toplevel.drvPath" >/dev/null
+  "path:$repo/$work/flake#nixosConfigurations" \
+  --apply 'hosts: builtins.concatStringsSep "\n" (builtins.map (host: host.config.system.build.toplevel.drvPath) (builtins.attrValues hosts))' >/dev/null
 
 cp -p -- "$settings" "$work/settings.nix.old"
 chmod --reference="$settings" -- "$candidate"
