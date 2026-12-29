@@ -18,7 +18,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs:
+  outputs = { nixpkgs, home-manager, helium, horizon, ... }@inputs:
     let
       mkHost = hostModule: nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };

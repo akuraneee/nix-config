@@ -22,13 +22,7 @@
 
   services.displayManager.defaultSession = "niri";
 
-  # Keep declarative MIME defaults below Nautilus's writable user overrides.
-  environment.etc."xdg/mimeapps.list".source =
-    config.home-manager.users.akurane.xdg.configFile."mimeapps.list".source;
-  programs.steam.enable = true;
   programs.nix-ld.enable = true;
-  programs.gpu-screen-recorder.enable = true;
-  programs.gpu-screen-recorder.ui.enable = true;
 
   hardware.nvidia = {
     open = false;

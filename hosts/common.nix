@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   hardware.graphics.enable = true;
@@ -17,6 +17,11 @@
   services.desktopManager.gnome.enable = true;
 
   programs.niri.enable = true;
+
+  # Keep declarative MIME defaults below Nautilus's writable user overrides.
+  environment.etc."xdg/mimeapps.list".source =
+    config.home-manager.users.akurane.xdg.configFile."mimeapps.list".source;
+
   services.blueman.enable = true;
   services.power-profiles-daemon.enable = true;
   security.pam.services.hyprlock-password = { };
@@ -52,6 +57,7 @@
 
   # Local user and shell
   programs.fish.enable = true;
+  programs.steam.enable = true;
   users.users.akurane = {
     isNormalUser = true;
     description = "akurane";
@@ -85,6 +91,8 @@
     enable = true;
     binfmt = true;
   };
+
+  
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

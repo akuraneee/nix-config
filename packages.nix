@@ -2,7 +2,6 @@
 
 let
   common = with pkgs; [
-    neovim
     wget
     gearlever
     ghostty
@@ -16,8 +15,9 @@ let
     opencode
     dconf2nix
     inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
-    prismlauncher
+
     zed-editor
+    (vscode.override { commandLineArgs = "--password-store=gnome-libsecret"; })
     zip
     unzip
     adw-gtk3
@@ -30,6 +30,7 @@ let
     clang-tools
     rustc
     cargo
+    rust-analyzer
     planify
     rsync
     localsend
@@ -56,15 +57,17 @@ let
     qgnomeplatform
     waypaper
     ddcutil
-    networkmanagerapplet
+    cinny-desktop
+    obs-studio
   ];
+
+
 
   perHost = with pkgs; {
     nixos = [
       tmux
       btop
       nodejs
-      cinny-desktop
       inputs.horizon.packages.${pkgs.stdenv.hostPlatform.system}.default
       reaper
       vital
@@ -72,7 +75,6 @@ let
       # Work around the Obsidian startup regression in NixOS/nixpkgs#594743.
       (obsidian.override { electron = electron_43; })
       feishin
-      obs-studio
       upscayl
       protonup-qt
       transmission_4-gtk
